@@ -51,5 +51,7 @@
           wine_color = orange;
         };
       };
+
+      programs.prismlauncher.enable = true; # Minecraft launcher
     };
 }
