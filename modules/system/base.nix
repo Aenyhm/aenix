@@ -82,6 +82,10 @@
 
         services.fwupd.enable = true;
 
+        # Kill the app that thrashes instead of freezing the desktop:
+        # by default oomd watches no app, and the kernel waits for the whole swap to fill
+        systemd.oomd.enableUserSlices = true;
+
         # Binaries built for other distributions, such as uv's Pythons or native wheels, expect the loader
         # and libraries at fixed paths. nix-ld serves them there, with the AppImage library set
         programs.nix-ld = {
