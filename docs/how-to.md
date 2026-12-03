@@ -10,6 +10,7 @@ nh and `nixos-rebuild --sudo` build as your user, whose SSH key fetches the priv
 | Update everything | `update`: flake inputs, system, then firmware and BIOS. Commit the new `flake.lock` |
 | Try a change until the next boot | `nh os test` |
 | Undo a broken update | boot the previous generation from GRUB, or `nixos-rebuild switch --rollback --sudo`, then `git checkout flake.lock` |
+| Fix a store a hard reset left corrupt (`file is empty (possible filesystem corruption)`) | `repair`: checks every store path against its hash and restores the bad ones. Long, reads the whole store |
 | Format the Nix files | `treefmt` |
 | Use a tool without installing it | `, <command>` (comma) |
 
