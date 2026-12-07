@@ -39,9 +39,13 @@ in
     # Motherboard fan and pump sensors (NCT6798), not loaded automatically
     boot.kernelModules = [ "nct6775" ];
     # sched-ext scheduler, as on CachyOS: games keep the CPU when other programs load it
-    services.scx = {
+    services.scx-loader = {
       enable = true;
-      scheduler = "scx_lavd";
+      config = {
+        default_sched = "scx_lavd";
+        # No flags, as before: the loader would add --autopilot
+        scheds.scx_lavd.auto_mode = [ ];
+      };
     };
     time.hardwareClockInLocalTime = true; # Windows keeps the RTC in local time
     boot.loader.grub.useOSProber = true;

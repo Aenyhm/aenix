@@ -24,6 +24,9 @@ in
       qrca
     ];
 
+    # Plasma turns it on since 26.11: KMail, Kontact, and Merkuro's contacts widget in the tray
+    programs.kde-pim.enable = false;
+
     environment.systemPackages = with pkgs.kdePackages; [
       arianna
       kamoso
@@ -173,6 +176,7 @@ in
             "Allow Expansion" = false;
             "Show hidden files" = true;
           };
+          kded6rc.Module-donationmessage.autoload = false; # the yearly donation request
           kwinrc.NightColor.Active = true;
           kwinrc.Plugins.shakecursorEnabled = false;
           kservicemenurc.Show.hidefileitemaction = false;

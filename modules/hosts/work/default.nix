@@ -20,10 +20,12 @@ in
     networking.hostName = "fnouaillat-work";
     # sched-ext scheduler: the desktop stays responsive while tests load every core.
     # --autopower follows the power profile (performance on AC, powersave on battery)
-    services.scx = {
+    services.scx-loader = {
       enable = true;
-      scheduler = "scx_lavd";
-      extraArgs = [ "--autopower" ];
+      config = {
+        default_sched = "scx_lavd";
+        scheds.scx_lavd.auto_mode = [ "--autopower" ];
+      };
     };
     # Never change it: docs/how-to.md, Upgrade NixOS
     system.stateVersion = "26.05";

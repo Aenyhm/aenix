@@ -16,23 +16,15 @@
   flake.modules.homeManager.apps = { pkgs, ... }: {
     home.packages = with pkgs; [
       gimp
-      libreoffice-qt-fresh
-      obsidian
+      libreoffice-qt
+      # From Electron 44 a worker's request reaches Obsidian's request filter without a frame:
+      # the filter throws, the indexing worker never loads and the vault is indexed at every start
+      # TODO: remove once an Obsidian release reads the frame safely, or nixpkgs drops electron_43
+      (obsidian.override { electron = electron_43; })
       rhythmbox
       spotify
       vlc
       wl-clipboard
     ];
-
-    # Fix Obsidian opening in a separate Wayland window
-    xdg.desktopEntries.obsidian = {
-      name = "Obsidian";
-      comment = "Knowledge base";
-      exec = "obsidian %u";
-      icon = "obsidian";
-      categories = [ "Office" ];
-      mimeType = [ "x-scheme-handler/obsidian" ];
-      settings.StartupWMClass = "md.obsidian.Obsidian";
-    };
   };
 }

@@ -63,9 +63,25 @@ NixOS releases every six months. Two versions are involved, and only one moves.
 
 | Value | Where | Meaning | When it changes |
 |---|---|---|---|
-| nixpkgs release | `flake.nix`, the `nixpkgs` and `home-manager` URLs | the software every host runs | at each upgrade, both URLs, since flake inputs only take literal strings |
+| nixpkgs release | `flake.nix`, the `nixpkgs`, `home-manager` and `nix-darwin` URLs | the software every host runs | at each upgrade, all three URLs, since flake inputs only take literal strings |
 | `system.stateVersion` | `modules/hosts/<host>/default.nix` | the release whose defaults created the host's data: paths, database formats | never |
 
-To upgrade, change the release in both URLs, run `update`, then move back to stable the unstable packages whose `TODO` condition is met.
+To upgrade to a new release:
+
+1. **Check that the three branches exist**: home-manager and nix-darwin publish theirs a few days after nixpkgs.
+   ```
+   git ls-remote https://github.com/NixOS/nixpkgs refs/heads/nixos-<release>
+   git ls-remote https://github.com/nix-community/home-manager refs/heads/release-<release>
+   git ls-remote https://github.com/nix-darwin/nix-darwin refs/heads/nix-darwin-<release>
+   ```
+2. **Change the release in the three URLs**, then lock them: `nix flake update nixpkgs home-manager nix-darwin`.
+3. **Evaluate every host** before switching any, the Mac included. A removed option fails with an assertion that names its replacement, a renamed package prints a warning:
+   ```
+   nix eval --raw .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath
+   nix eval --raw .#darwinConfigurations.<host>.config.system.build.toplevel.drvPath
+   ```
+4. **Read the release notes** for what evaluation cannot catch, a changed default or behaviour: the "Backward Incompatibilities" and "Other Notable Changes" sections of `nixos/doc/manual/release-notes/rl-<release>.section.md` in nixpkgs, and `docs/release-notes/rl-<release>.md` in home-manager. Look for the options and packages this config and `aenix-private` set.
+5. **Move back to stable** the unstable packages whose `TODO` condition is met (`grep -rn TODO modules`).
+6. **Commit, then run `update` and switch** each host. Close Zed first: its nixd keeps the store open, and a new Nix that needs the store to itself then blocks home-manager's activation until it times out. If a host misbehaves, boot its previous generation.
 
 Raising `stateVersion` on an installed host switches its services to newer defaults, and they no longer find their data.
