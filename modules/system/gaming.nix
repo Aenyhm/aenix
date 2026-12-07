@@ -16,7 +16,7 @@
     { pkgs, ... }:
     {
       home.packages = [
-        pkgs.unstable.faugus-launcher # TODO: back to stable once it has 2.x, 26.05 is still on 1.22
+        pkgs.faugus-launcher
         pkgs.protontricks
 
         pkgs.neverball

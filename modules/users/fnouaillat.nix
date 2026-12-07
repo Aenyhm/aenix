@@ -48,7 +48,8 @@ in
         go
         opentofu
         postgresql
-        secretspec
+        # TODO: plain secretspec once devenv no longer ships its own copy (0.21.0 in devenv 2.4)
+        (lib.hiPrio secretspec)
         slack
         ssm-session-manager-plugin # aws ssm start-session, used by the bastion tunnel
         terragrunt

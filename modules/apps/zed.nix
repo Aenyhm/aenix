@@ -69,7 +69,7 @@ in
       # nixd completes and documents the options of this host's config, aenix's own included
       host =
         ''(builtins.getFlake "${config.home.homeDirectory}/aenix").''
-        + (if pkgs.stdenv.isDarwin then "darwin" else "nixos")
+        + (if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "nixos")
         + ''Configurations."${osConfig.networking.hostName}"'';
     in
     {
