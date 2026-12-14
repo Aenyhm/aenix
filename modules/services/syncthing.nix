@@ -22,7 +22,9 @@ in
       overrideFolders = false;
       tray = {
         enable = true;
-        package = pkgs.syncthingtray; # the full Qt app, needed while configuring it
+        # The full Qt app, needed while configuring it. From unstable: the 26.11 build fails its tests
+        # TODO: back to pkgs.syncthingtray once the 26.11 one is in the binary cache
+        package = pkgs.unstable.syncthingtray;
       };
     };
   };
