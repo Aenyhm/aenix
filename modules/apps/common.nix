@@ -17,10 +17,7 @@
     home.packages = with pkgs; [
       gimp
       libreoffice-qt
-      # From Electron 44 a worker's request reaches Obsidian's request filter without a frame:
-      # the filter throws, the indexing worker never loads and the vault is indexed at every start
-      # TODO: remove once an Obsidian release reads the frame safely, or nixpkgs drops electron_43
-      (obsidian.override { electron = electron_43; })
+      obsidian
       rhythmbox
       spotify
       vlc
