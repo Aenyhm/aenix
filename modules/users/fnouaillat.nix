@@ -77,6 +77,12 @@ in
       home.activation.claudeConfigDir = lib.hm.dag.entryBefore [ "writeBoundary" ] ''
         mkdir -p "$HOME/sync/work/claude-config"
       '';
+      # Baloo skips hidden folders such as ~/.claude, but not this target: it indexed each transcript
+      # again at every message, over 100 GB written a day
+      programs.plasma.configFile.baloofilerc.General."exclude folders" = {
+        value = "$HOME/sync/work/claude-config/";
+        shellExpand = true;
+      };
       # SSO profiles, no credential: the SSO cache and tokens stay in ~/.aws/sso and ~/.aws/cli
       home.file.".aws/config".source =
         config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/sync/work/env/aws-config";
