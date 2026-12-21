@@ -4,7 +4,8 @@
       "nix-command"
       "flakes"
     ];
-    nix.optimise.automatic = true;
+    # Hard-links the identical files of each path added to the store
+    nix.settings.auto-optimise-store = true;
 
     # nh's cleaner also removes old home-manager generations, which nix.gc keeps
     programs.nh = {
