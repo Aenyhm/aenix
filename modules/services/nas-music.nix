@@ -2,7 +2,7 @@
   # Credentials in /etc/nas-credentials, readable by root only: username= and password= lines
   flake.modules.nixos.nas-music = {
     fileSystems."/mnt/aenas2" = {
-      device = "//192.168.1.34/music";
+      device = "//aenas2.local/music";
       fsType = "cifs";
       options = [
         "credentials=/etc/nas-credentials"
