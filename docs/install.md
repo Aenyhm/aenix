@@ -68,7 +68,6 @@ Each user does these in their own session: the settings live in the home directo
 | GitHub access for git | `gh auth login` |
 | Syncthing | pair the devices from `127.0.0.1:8384`, or the port the host sets for a second session. Each user runs their own Syncthing: share only the folders they need |
 | Login screen | apply the session's display settings, see [Change a KDE setting](how-to.md#change-a-kde-setting) |
-| Crow Translate | pick a working translation instance, see [When something fails](how-to.md#when-something-fails) |
 
 The work session also needs:
 

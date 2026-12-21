@@ -85,7 +85,6 @@ The link goes from `~/.claude` to the synced folder, not the reverse: Syncthing 
 | A binary built for another distribution fails with "No such file or directory" although it exists | it expects the loader and libraries at standard Linux paths, served by nix-ld in `modules/system/base.nix`. Add a missing library to `programs.nix-ld.libraries` |
 | A script starting with `#!/bin/bash` or calling `/usr/bin/<tool>` fails | envfs serves those paths from the PATH: the tool is not installed |
 | GitHub refuses a clone or a push as the wrong user | the key sets the account: company repositories use `github.com`, personal ones the `github-aenyhm` alias (`modules/apps/ssh.nix`). Set the remote to `git@github-aenyhm:Aenyhm/<repo>` |
-| Crow Translate gives an instance error (HTTP 429) | the Mozhi instance relaying to Google is rate limited: Paramètres > Mozhi > URL > Détecter plus rapidement picks a working one |
 | The Syncthing tray shows nothing | configure it from its GUI, then `rm ~/.config/syncthingtray.ini` and `systemctl --user restart syncthingtray` |
 
 ## Upgrade NixOS
