@@ -87,11 +87,9 @@
       "tab_size": 4
     },
     "Vue.js": {
-      "enable_language_server": true,
       "tab_size": 2
     },
     "TypeScript": {
-      "enable_language_server": true,
       "tab_size": 2
     }
   }
