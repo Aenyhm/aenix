@@ -21,7 +21,6 @@ in
       elisa
       kate
       konsole
-      qrca
     ];
 
     # Plasma turns it on since 26.11: KMail, Kontact, and Merkuro's contacts widget in the tray
