@@ -29,11 +29,6 @@ let
       cask = "libreoffice";
     }
     {
-      nix = "meld";
-      cask = "meld";
-      macPersonal = true;
-    }
-    {
       nix = "obsidian";
       cask = "obsidian";
       macPersonal = true;
