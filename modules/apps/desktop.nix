@@ -54,7 +54,10 @@ let
       nix = "signal-desktop";
       cask = "signal";
     }
-    { nix = "tenacity"; }
+    {
+      nix = "ocenaudio";
+      cask = "ocenaudio";
+    }
     { cask = "steam"; }
     # Its own Syncthing, with the menu bar icon: the tray is Linux only.
     { cask = "syncthing-app"; }
