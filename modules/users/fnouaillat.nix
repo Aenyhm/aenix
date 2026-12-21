@@ -96,7 +96,8 @@ in
       programs.brave.extensions = [ { id = "fcoeoabgfenejglbffodgkkbkcdhcgfn"; } ];
 
       home.sessionPath = [ "$HOME/sync/work/scripts" ];
-      home.sessionVariables.PYTHONDONTWRITEBYTECODE = "1";
+      # The bytecode cache goes there rather than in __pycache__ folders of the source trees.
+      home.sessionVariables.PYTHONPYCACHEPREFIX = "${config.xdg.cacheHome}/python";
       programs.bash.initExtra = ''
         if [ -f ~/sync/work/scripts/aliases.sh ]; then . ~/sync/work/scripts/aliases.sh; fi
         # vite-plus, installed by its own script
