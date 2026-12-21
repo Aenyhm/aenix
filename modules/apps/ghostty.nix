@@ -35,7 +35,7 @@ in
 {
   flake.modules.homeManager.apps.imports = [ config.flake.modules.homeManager.ghostty ];
 
-  flake.modules.homeManager.ghostty = {
+  flake.modules.homeManager.ghostty = { pkgs, ... }: {
     programs.ghostty = {
       enable = true;
 
@@ -44,14 +44,14 @@ in
       };
 
       settings = {
+        theme = "aetheme";
+        font-family = monoFont.family;
+        # Ghostty picks a weight by its style name.
+        font-style = { "100" = "Thin"; }.${toString monoFont.weight};
+        font-size = monoFont.pt pkgs;
         window-width = 110;
         window-height = 55;
-        font-size = 12;
-        theme = "aetheme";
-        font-family = monoFont;
-        keybind = [
-          "ctrl+t=new_tab"
-        ];
+        keybind = [ "ctrl+t=new_tab" ];
       };
     };
   };

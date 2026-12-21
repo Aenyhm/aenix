@@ -38,7 +38,6 @@ in
       # Allowed as login shell, set once with chsh
       environment.shells = [ pkgs.bashInteractive ];
       environment.variables.NH_FLAKE = "/Users/fabien/aenix";
-      fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
       # nix-darwin drives Homebrew but does not install it.
       homebrew = {

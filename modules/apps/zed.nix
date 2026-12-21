@@ -96,7 +96,13 @@ in
         # Zed also edits settings.json: each rebuild merges these keys into it. The file stays strict JSON,
         # without the comments and trailing commas Zed accepts: fromJSON refuses them.
         userSettings = lib.recursiveUpdate (builtins.fromJSON (builtins.readFile ./zed/settings.json)) {
-          buffer_font_family = monoFont;
+          buffer_font_family = monoFont.family;
+          buffer_font_weight = monoFont.weight;
+          buffer_font_size = monoFont.px;
+          terminal = {
+            font_weight = monoFont.weight;
+            font_size = monoFont.px;
+          };
           lsp.nixd.settings.options = {
             system.expr = "${host}.options";
             home-manager.expr = "${host}.options.home-manager.users.type.getSubOptions []";

@@ -118,7 +118,7 @@ in
           theme = "breeze-dark";
         };
         fonts.fixedWidth = {
-          family = monoFont;
+          inherit (monoFont) family weight;
           pointSize = 10;
         };
 

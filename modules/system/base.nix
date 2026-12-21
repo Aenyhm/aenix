@@ -41,10 +41,7 @@
 
         nixpkgs.config.allowUnfree = true;
 
-        fonts.packages = with pkgs; [
-          nerd-fonts.jetbrains-mono
-          noto-fonts-color-emoji
-        ];
+        fonts.packages = [ pkgs.noto-fonts-color-emoji ];
 
         networking.networkmanager.enable = true;
 
