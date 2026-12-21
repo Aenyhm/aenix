@@ -24,7 +24,7 @@
       config = {
         users.users = lib.mapAttrs (_: user: {
           isNormalUser = true;
-          description = user.fullName;
+          description = lib.mkDefault user.fullName;
           extraGroups = [
             "networkmanager"
             "wheel"

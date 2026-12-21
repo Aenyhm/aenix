@@ -52,8 +52,8 @@ in
     boot.loader.grub.useOSProber = true;
 
     # Backup work session, without the company agents, which would monitor the whole machine.
-    # Sets only the login screen name; git reads aenix.users
-    users.users.fnouaillat.description = lib.mkForce private.workName;
+    # Sets only the login screen name: git reads aenix.users.
+    users.users.fnouaillat.description = private.workName;
 
     # Both sessions can run at once, so this Syncthing needs other ports.
     home-manager.users.fnouaillat.services.syncthing = {
