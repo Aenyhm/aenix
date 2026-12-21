@@ -22,7 +22,38 @@ The README maps the directories. Beyond that:
 |---|---|
 | Private values and what only the work host runs | `Aenyhm/aenix-private`, then `nix flake update private` |
 | `.desktop` names, for the launchers and the default applications | `ls /run/current-system/sw/share/applications ~/.nix-profile/share/applications` |
-| Packages from unstable, and when to move them back to stable | `grep -rn TODO modules` |
+| What waits for a condition, such as a package version | `grep -rn TODO modules` |
+
+## Take a package or the kernel ahead of stable
+
+The stable release keeps its versions for six months. When a package needs a newer version, take it from nixos-unstable:
+
+1. In `flake.nix`, add the input beside `nixpkgs`, then lock it with `nix flake lock`:
+   ```nix
+   nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+   ```
+2. Create `modules/system/unstable.nix`, which exposes the unstable packages as `pkgs.unstable` on the PCs and the Mac, with the same `allowUnfree`:
+   ```nix
+   { inputs, ... }:
+   let
+     # pkgs.unstable.<package>, built with the same nixpkgs config (allowUnfree)
+     unstable = final: _prev: {
+       unstable = import inputs.nixpkgs-unstable {
+         inherit (final.stdenv.hostPlatform) system;
+         config = final.config;
+       };
+     };
+   in
+   {
+     flake.modules.nixos.base.nixpkgs.overlays = [ unstable ];
+     flake.modules.darwin.host-mac.nixpkgs.overlays = [ unstable ];
+   }
+   ```
+3. Use `pkgs.unstable.<package>` where the package is listed, with a `TODO` that says when to go back to stable, for example `# TODO: back to stable once it has 2.x`.
+
+When the last `pkgs.unstable` is gone, delete `modules/system/unstable.nix` and the input.
+
+For the latest kernel rather than the LTS, set `boot.kernelPackages = pkgs.linuxPackages_latest;` in `modules/system/boot.nix`, and add `pkgs` to the module's arguments. The NVIDIA driver follows it, since the home host takes it from `config.boot.kernelPackages`. Before switching, check that it evaluates: a new kernel can break the driver for a few days.
 
 ## Change a KDE setting
 
@@ -81,7 +112,7 @@ To upgrade to a new release:
    nix eval --raw .#darwinConfigurations.<host>.config.system.build.toplevel.drvPath
    ```
 4. **Read the release notes** for what evaluation cannot catch, a changed default or behaviour: the "Backward Incompatibilities" and "Other Notable Changes" sections of `nixos/doc/manual/release-notes/rl-<release>.section.md` in nixpkgs, and `docs/release-notes/rl-<release>.md` in home-manager. Look for the options and packages this config and `aenix-private` set.
-5. **Move back to stable** the unstable packages whose `TODO` condition is met (`grep -rn TODO modules`).
+5. **Clear the `TODO`s** whose condition the new release meets (`grep -rn TODO modules`). See [Take a package or the kernel ahead of stable](#take-a-package-or-the-kernel-ahead-of-stable) for the unstable input.
 6. **Commit, then run `update` and switch** each host. Close Zed first: its nixd keeps the store open, and a new Nix that needs the store to itself then blocks home-manager's activation until it times out. If a host misbehaves, boot its previous generation.
 
 Raising `stateVersion` on an installed host switches its services to newer defaults, and they no longer find their data.

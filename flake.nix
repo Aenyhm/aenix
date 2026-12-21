@@ -4,7 +4,6 @@
   inputs = {
     # Change together with the home-manager and nix-darwin releases (docs/how-to.md)
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";

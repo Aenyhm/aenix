@@ -1,6 +1,5 @@
 {
-  flake.modules.nixos.boot = { pkgs, ... }: {
-    # boot.kernelPackages = pkgs.linuxPackages_latest; # LTS by default
+  flake.modules.nixos.boot = {
     boot.loader = {
       efi.canTouchEfiVariables = true;
       grub = {

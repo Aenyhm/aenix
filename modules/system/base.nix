@@ -4,7 +4,6 @@
       config,
       lib,
       pkgs,
-      inputs,
       ...
     }:
     {
@@ -41,16 +40,6 @@
         console.keyMap = "fr";
 
         nixpkgs.config.allowUnfree = true;
-
-        nixpkgs.overlays = [
-          (final: _prev: {
-            # Reuses the system nixpkgs config (allowUnfree, etc.)
-            unstable = import inputs.nixpkgs-unstable {
-              inherit (final.stdenv.hostPlatform) system;
-              config = final.config;
-            };
-          })
-        ];
 
         fonts.packages = with pkgs; [
           nerd-fonts.jetbrains-mono
