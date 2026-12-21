@@ -20,6 +20,24 @@
           }
         );
       };
+      # How a host drives the ProArt monitor, applied at each login by the desktop module.
+      options.aenix.monitor = lib.mkOption {
+        type = lib.types.nullOr (
+          lib.types.submodule {
+            options = {
+              refreshRate = lib.mkOption { type = lib.types.int; };
+              vrr = lib.mkOption {
+                type = lib.types.enum [
+                  "never"
+                  "always"
+                  "automatic"
+                ];
+              };
+            };
+          }
+        );
+        default = null;
+      };
 
       config = {
         users.users = lib.mapAttrs (_: user: {

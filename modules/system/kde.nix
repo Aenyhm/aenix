@@ -90,6 +90,22 @@ in
 
       programs.plasma = {
         enable = true;
+        # KDE keeps the display settings in a file it rewrites, which plasma-manager does not manage.
+        startup.startupScript.monitor = lib.mkIf (osConfig.aenix.monitor != null) {
+          runAlways = true;
+          text = with osConfig.aenix.monitor; ''
+            # KWin names an output after its connector, which changes with the host and the port.
+            edid=$(grep -al PA27UCGE /sys/class/drm/*/edid | head -1)
+            [ -n "$edid" ] || exit 0
+            connector=$(basename "$(dirname "$edid")")
+            o=output.''${connector#card*-}
+            # HDR off: its presets run the backlight at 300 nits or more, against 200 in SDR, so more heat.
+            # Built-in colour profile: KDE maps the apps' sRGB colours to the panel's wider gamut, from the EDID.
+            # Efficiency: preferring accuracy broke the display of an Intel laptop.
+            ${pkgs.kdePackages.libkscreen}/bin/kscreen-doctor $o.mode.3840x2160@${toString refreshRate} \
+              $o.vrrpolicy.${vrr} $o.hdr.disable $o.colorProfileSource.EDID $o.colorPowerTradeoff.preferEfficiency
+          '';
+        };
         # When the panel changes, plasma-manager's panel script (priority 2) rewrites the file that holds
         # the wallpaper, and loses it. These save it before that script and restore it after.
         # runAlways runs them at every login, not only when their text changes.

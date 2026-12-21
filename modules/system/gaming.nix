@@ -13,7 +13,7 @@
   };
 
   flake.modules.homeManager.gaming =
-    { pkgs, ... }:
+    { osConfig, pkgs, ... }:
     {
       home.packages = [
         pkgs.faugus-launcher
@@ -27,8 +27,11 @@
         enable = true;
         enableSessionWide = true;
         settings = {
-          vsync = 1; # 0 = adaptive; 1 = off; 2 = mailbox; 3 = on
-          fps_limit = 160;
+          # 3, vsync on: a frame that runs early waits for the refresh instead of tearing.
+          # The NVIDIA driver on Wayland offers only 1 (off) and 3: MangoHud ignores any other value.
+          vsync = 3;
+          # 3 under the refresh, as Blur Busters advises: VRR then shows each frame as it comes, and vsync never waits.
+          fps_limit = osConfig.aenix.monitor.refreshRate - 3;
           frametime = false;
           frame_timing = false;
           gpu_stats = true;

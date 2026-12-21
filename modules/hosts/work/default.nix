@@ -20,6 +20,11 @@ in
     networking.hostName = "fnouaillat-work";
     # Follows the power profile: performance on AC, powersave on battery.
     services.scx-loader.config.scheds.scx_lavd.auto_mode = [ "--autopower" ];
+    # No games here: 120 Hz rather than 160 spares the laptop's GPU, and VRR stays off.
+    aenix.monitor = {
+      refreshRate = 120;
+      vrr = "never";
+    };
     # The release that created this host's data: never change it.
     system.stateVersion = "26.05";
   };

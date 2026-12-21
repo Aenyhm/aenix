@@ -39,6 +39,11 @@ in
     boot.kernelModules = [ "nct6775" ];
     # No flags: the loader would add --autopilot.
     services.scx-loader.config.scheds.scx_lavd.auto_mode = [ ];
+    aenix.monitor = {
+      refreshRate = 160;
+      # "automatic" turns it off at each alt-tab out of a game, and the monitor takes seconds to resync.
+      vrr = "always";
+    };
     time.hardwareClockInLocalTime = true; # Windows keeps the RTC in local time.
     boot.loader.grub.useOSProber = true;
 
