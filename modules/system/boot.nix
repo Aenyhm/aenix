@@ -6,12 +6,13 @@
         enable = true;
         devices = [ "nodev" ];
         efiSupport = true;
-        configurationLimit = 10; # each generation copies its kernel to the small EFI partition
+        configurationLimit = 10;
       };
     };
+    # Compresses pages in RAM before they reach the disk swap.
     boot.zswap.enable = true;
 
-    # Suspend to RAM only, see docs/install.md
+    # Suspend to RAM only: the NVIDIA driver resumes badly from hibernation.
     systemd.sleep.settings.Sleep = {
       AllowHibernation = false;
       AllowHybridSleep = false;

@@ -66,7 +66,7 @@ in
       ...
     }:
     let
-      # nixd completes and documents the options of this host's config, aenix's own included
+      # nixd completes and documents the options of this host's config, aenix's own included.
       host =
         ''(builtins.getFlake "${config.home.homeDirectory}/aenix").''
         + (if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "nixos")
@@ -93,7 +93,8 @@ in
           "toml"
           "vue"
         ];
-        # Zed also edits settings.json: each rebuild merges these keys into it
+        # Zed also edits settings.json: each rebuild merges these keys into it. The file stays strict JSON,
+        # without the comments and trailing commas Zed accepts: fromJSON refuses them.
         userSettings = lib.recursiveUpdate (builtins.fromJSON (builtins.readFile ./zed/settings.json)) {
           buffer_font_family = monoFont;
           lsp.nixd.settings.options = {

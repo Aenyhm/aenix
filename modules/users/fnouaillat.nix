@@ -36,11 +36,11 @@ in
       ...
     }:
     {
-      # The default key is the work one, the personal one sits beside it
+      # The default key is the work one, the personal one sits beside it.
       programs.ssh.settings.github-aenyhm.identityFile = "~/.ssh/id_ed25519_aenyhm";
 
       home.packages = with pkgs; [
-        # Official .deb, repackaged, without Cowork (an agent in a QEMU VM)
+        # The official .deb, repackaged, without Cowork, an agent in a QEMU VM
         (callPackage "${inputs.claude-desktop}/package.nix" { withCowork = false; })
         awscli2
         dbeaver-bin
@@ -51,12 +51,12 @@ in
         # TODO: plain secretspec once devenv no longer ships its own copy (0.21.0 in devenv 2.4)
         (lib.hiPrio secretspec)
         slack
-        ssm-session-manager-plugin # aws ssm start-session, used by the bastion tunnel
+        ssm-session-manager-plugin # aws ssm start-session, for the bastion tunnel
         terragrunt
       ];
 
-      # pgAdmin, for its graphical EXPLAIN and completion. Its server runs on 127.0.0.1:5050, and its
-      # launcher opens it in a Brave app window
+      # pgAdmin, for its graphical EXPLAIN and completion: its server runs on 127.0.0.1:5050, and its
+      # launcher opens it in a Brave app window.
       systemd.user.services.pgadmin = {
         Unit.Description = "pgAdmin";
         Service.ExecStart = "${pkgs.pgadmin4-desktopmode}/bin/pgadmin4";
@@ -67,26 +67,27 @@ in
         exec = "brave --app=http://127.0.0.1:5050";
         icon = "server-database";
         categories = [ "Development" ];
-        # The class Brave gives its app window, so the taskbar groups it under this launcher
+        # The class Brave gives its app window, so the taskbar groups it under this launcher.
         settings.StartupWMClass = "brave-127.0.0.1__-Default";
       };
 
-      # ~/sync/work is the work Syncthing folder, see docs/how-to.md
+      # ~/sync/work is the work Syncthing folder. The link points into it: Syncthing copies a link as a
+      # link, without its target.
       home.file.".claude".source =
         config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/sync/work/claude-config";
       home.activation.claudeConfigDir = lib.hm.dag.entryBefore [ "writeBoundary" ] ''
         mkdir -p "$HOME/sync/work/claude-config"
       '';
       # Baloo skips hidden folders such as ~/.claude, but not this target: it indexed each transcript
-      # again at every message, over 100 GB written a day
+      # again at every message, over 100 GB written a day.
       programs.plasma.configFile.baloofilerc.General."exclude folders" = {
         value = "$HOME/sync/work/claude-config/";
         shellExpand = true;
       };
-      # SSO profiles, no credential: the SSO cache and tokens stay in ~/.aws/sso and ~/.aws/cli
+      # SSO profiles, no credential: the SSO cache and tokens stay in ~/.aws/sso and ~/.aws/cli.
       home.file.".aws/config".source =
         config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/sync/work/env/aws-config";
-      # Work secrets live in the KDE keyring, read by `secretspec run -P <profile>` from a repo's secretspec.toml
+      # Work secrets live in the KDE keyring, read by `secretspec run -P <profile>` from a repo's secretspec.toml.
       xdg.configFile."secretspec/config.toml".text = ''
         [defaults]
         provider = "keyring"

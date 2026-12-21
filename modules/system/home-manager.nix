@@ -27,7 +27,7 @@ in
       };
     };
 
-  # home.username and home.homeDirectory come from the NixOS user
+  # home.username and home.homeDirectory come from the NixOS user.
   flake.modules.homeManager.base = { osConfig, ... }: {
     home.stateVersion = osConfig.system.stateVersion;
   };

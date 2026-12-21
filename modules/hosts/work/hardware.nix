@@ -10,7 +10,7 @@
     {
       imports = [
         (modulesPath + "/installer/scan/not-detected.nix")
-        # The laptop has no model of its own in nixos-hardware: Intel CPU and GPU, laptop, SSD
+        # The laptop has no model of its own in nixos-hardware: Intel CPU and GPU, laptop, SSD.
         inputs.nixos-hardware.nixosModules.common-cpu-intel
         inputs.nixos-hardware.nixosModules.common-pc-laptop
         inputs.nixos-hardware.nixosModules.common-pc-ssd

@@ -35,7 +35,7 @@
         i18n.defaultLocale = "fr_FR.UTF-8";
         services.xserver.xkb = {
           layout = "fr";
-          variant = "oss";
+          variant = "oss"; # Adds œ, « » and the typographic characters on AltGr.
         };
         console.keyMap = "fr";
 
@@ -55,7 +55,8 @@
         };
         services.printing.enable = true;
 
-        # Text to speech for screen readers and web pages
+        # Text to speech for screen readers and web pages, on with every graphical desktop. Orca turns it
+        # back on, so it stays off in kde.nix.
         services.speechd.enable = false;
 
         security.rtkit.enable = true;
@@ -74,20 +75,20 @@
 
         services.fwupd.enable = true;
 
-        # Kill the app that thrashes instead of freezing the desktop:
-        # by default oomd watches no app, and the kernel waits for the whole swap to fill
+        # Kills the app that thrashes instead of freezing the desktop. By default oomd watches no app,
+        # and the kernel waits for the whole swap to fill.
         systemd.oomd.enableUserSlices = true;
 
         # Binaries built for other distributions, such as uv's Pythons or native wheels, expect the loader
-        # and libraries at fixed paths. nix-ld serves them there, with the AppImage library set
+        # and libraries at fixed paths. nix-ld serves them there, with the AppImage library set.
         programs.nix-ld = {
           enable = true;
           libraries = with pkgs.appimageTools.defaultFhsEnvArgs; targetPkgs pkgs ++ multiPkgs pkgs;
         };
-        # Scripts starting with #!/bin/bash or calling /usr/bin/<tool> find the tool through the PATH
+        # Scripts starting with #!/bin/bash or calling /usr/bin/<tool> find the tool through the PATH.
         services.envfs.enable = true;
 
-        # Electron apps run natively on Wayland, sharp under fractional scaling
+        # Electron apps run natively on Wayland, sharp under fractional scaling.
         environment.sessionVariables.NIXOS_OZONE_WL = "1";
       };
     };

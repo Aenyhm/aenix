@@ -2,11 +2,11 @@
   flake.modules.nixos.docker = {
     virtualisation.docker = {
       enable = true;
-      enableOnBoot = false; # the daemon starts at the first docker command
+      enableOnBoot = false; # The daemon starts at the first docker command.
     };
 
-    # Runs arm64 images through QEMU. NixOS registers the static emulator at boot, reachable from
-    # containers, so tonistiigi/binfmt is not needed
+    # Runs arm64 images through QEMU, for the work's arm64 Lambda layers. Containers do not see
+    # /nix/store: only a static emulator runs inside them.
     boot.binfmt = {
       emulatedSystems = [ "aarch64-linux" ];
       preferStaticEmulators = true;

@@ -23,9 +23,9 @@ in
       konsole
     ];
 
-    # Plasma turns it on since 26.11: KMail, Kontact, and Merkuro's contacts widget in the tray
+    # KMail, Kontact and Merkuro's contacts widget in the tray
     programs.kde-pim.enable = false;
-    # Plasma turns on the Orca screen reader, which no user here needs
+    # Screen reader: it turns speech-dispatcher back on, which base.nix turns off.
     services.orca.enable = false;
 
     environment.systemPackages = with pkgs.kdePackages; [
@@ -34,7 +34,7 @@ in
       kcalc
       kcolorchooser
       partitionmanager
-      sddm-kcm # the login screen page of the settings, see docs/how-to.md
+      sddm-kcm # The login screen page of the settings
       skanlite
     ];
     # Added to the default applications of apps/common.nix
@@ -47,7 +47,7 @@ in
     home-manager.sharedModules = [ hm.kde ];
   };
 
-  # Only the keys below are written, anything else stays editable from the KDE settings
+  # Only the keys below are written: anything else stays editable from the KDE settings.
   flake.modules.homeManager.kde =
     {
       config,
@@ -58,20 +58,20 @@ in
       ...
     }:
     let
-      # Pie chart refreshed every 3 s, the default 0.5 s is too busy. Plasma picks the colour
+      # No colour set: Plasma picks one per sensor.
       monitor = title: sensor: {
         systemMonitor = {
           inherit title;
           displayStyle = "org.kde.ksysguard.piechart";
           totalSensors = [ sensor ];
           settings.Sensors.highPrioritySensorIds = ''["${sensor}"]'';
-          settings.Appearance.updateRateLimit = 3000;
+          settings.Appearance.updateRateLimit = 3000; # In ms: the default 500 draws the eye.
         };
       };
       # Where KDE keeps the wallpaper, and where it is saved across a panel rebuild
       applets = "${config.xdg.configHome}/plasma-org.kde.plasma.desktop-appletsrc";
       saved = "${config.xdg.dataHome}/plasma-manager/wallpaper";
-      # Dolphin goes right after the terminal, the first launcher of every user
+      # Dolphin goes right after the terminal, the first launcher of every user.
       launchers = osConfig.aenix.users.${config.home.username}.launchers;
     in
     {
@@ -90,8 +90,9 @@ in
 
       programs.plasma = {
         enable = true;
-        # plasma-manager deletes the wallpaper's file when the panel changes (priority 2). This saves
-        # the wallpaper at each login, before that, and restores it after if lost
+        # When the panel changes, plasma-manager's panel script (priority 2) rewrites the file that holds
+        # the wallpaper, and loses it. These save it before that script and restore it after.
+        # runAlways runs them at every login, not only when their text changes.
         startup.startupScript.wallpaper_save = {
           priority = 1;
           runAlways = true;
@@ -111,7 +112,7 @@ in
           '';
         };
         input.keyboard.numlockOnStartup = "on";
-        # Applied once, a theme picked in the system settings then stays
+        # Applied once: a theme picked in the system settings then stays.
         workspace = {
           colorScheme = "BreezeDark";
           theme = "breeze-dark";
@@ -123,16 +124,16 @@ in
 
         kwin.virtualDesktops.number = 1;
 
-        # Only the AC section applies to a desktop without battery
+        # Only the AC section applies to a desktop without battery.
         powerdevil = {
           AC.powerProfile = "performance";
           battery.powerProfile = "powerSaving";
           lowBattery.powerProfile = "powerSaving";
         };
-        # 15 minutes is the most a company security policy tolerates
+        # 15 minutes is the most a company security policy tolerates.
         kscreenlocker = {
-          timeout = 15;
-          passwordRequiredDelay = 60;
+          timeout = 15; # Minutes
+          passwordRequiredDelay = 60; # Seconds
         };
 
         panels = [
@@ -166,7 +167,7 @@ in
         ];
 
         configFile = {
-          kdeglobals.KDE.AnimationDurationFactor = 0; # instant animations
+          kdeglobals.KDE.AnimationDurationFactor = 0; # Instant
           kdeglobals.General = {
             BrowserApplication = "${defaultBrowser}.desktop";
             TerminalApplication = "ghostty";
@@ -176,7 +177,7 @@ in
             "Allow Expansion" = false;
             "Show hidden files" = true;
           };
-          kded6rc.Module-donationmessage.autoload = false; # the yearly donation request
+          kded6rc.Module-donationmessage.autoload = false;
           kwinrc.NightColor.Active = true;
           kwinrc.Plugins.shakecursorEnabled = false;
           kservicemenurc.Show.hidefileitemaction = false;

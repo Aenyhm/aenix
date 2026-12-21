@@ -2,7 +2,7 @@
   description = "AeNix";
 
   inputs = {
-    # Change together with the home-manager and nix-darwin releases (docs/how-to.md)
+    # Change together with the home-manager and nix-darwin releases.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
@@ -22,7 +22,7 @@
       flake = false;
     };
 
-    # Source only: its flake builds Cowork's QEMU, which is disabled
+    # Source only: its flake builds Cowork's QEMU, which is disabled.
     claude-desktop = {
       url = "github:danielbodart/claude-desktop";
       flake = false;

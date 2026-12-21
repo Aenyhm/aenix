@@ -8,7 +8,7 @@ let
   inherit (config.flake.modules) darwin homeManager;
 in
 {
-  # Nix leaves the second account alone: it only gets the shared apps
+  # Nix leaves the second account alone: it only gets the shared apps.
   flake.modules.darwin.host-mac =
     {
       config,
@@ -21,7 +21,7 @@ in
 
       nixpkgs.hostPlatform = "aarch64-darwin";
       networking.hostName = "aenyhm-mac";
-      # Never change it, same rule as on NixOS
+      # nix-darwin's own counter, at its value on install: never change it.
       system.stateVersion = 7;
       system.primaryUser = "fabien";
 
@@ -33,17 +33,18 @@ in
         pkgs.bashInteractive
         pkgs.nh
       ];
-      # brew after Nix in the PATH: Nix wins when both provide a command
+      # brew comes after Nix in the PATH: Nix wins when both provide a command.
       environment.systemPath = lib.mkAfter [ "${config.homebrew.prefix}/bin" ];
-      # Allowed as login shell, set once with chsh (docs/install.md)
+      # Allowed as login shell, set once with chsh
       environment.shells = [ pkgs.bashInteractive ];
       environment.variables.NH_FLAKE = "/Users/fabien/aenix";
       fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
-      # Homebrew is installed by hand (docs/install.md)
+      # nix-darwin drives Homebrew but does not install it.
       homebrew = {
         enable = true;
-        # Uninstalls the casks and formulae not listed here. The upgrade skips those that update themselves
+        # Uninstalls the casks and formulae not listed, so an app installed with brew is removed at the next switch.
+        # The upgrade skips the apps that update themselves, unless their cask is greedy.
         onActivation = {
           autoUpdate = true;
           upgrade = true;

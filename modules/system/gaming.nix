@@ -1,11 +1,11 @@
 { paletteBareHex, ... }:
 {
   flake.modules.nixos.gaming = { pkgs, ... }: {
-    # Steam also enables 32-bit graphics and audio
+    # Steam also enables 32-bit graphics and audio.
     programs.steam = {
       enable = true;
       remotePlay.openFirewall = true;
-      # Updated with the system
+      # From nixpkgs, so it updates with the system rather than through ProtonUp.
       extraCompatPackages = [ pkgs.proton-ge-bin ];
     };
     programs.gamescope.enable = true;
@@ -28,7 +28,7 @@
       # cf. https://raw.githubusercontent.com/flightlessmango/MangoHud/master/data/MangoHud.conf
       programs.mangohud = with paletteBareHex; {
         enable = true;
-        enableSessionWide = true; # MANGOHUD=1 for every game
+        enableSessionWide = true;
         settings = {
           vsync = 1; # 0 = adaptive; 1 = off; 2 = mailbox; 3 = on
           fps_limit = 160;
@@ -37,11 +37,11 @@
           gpu_stats = true;
           cpu_stats = true;
           fps = true;
-          wine = true; # Show Proton version
+          wine = true; # Shows the Proton version.
           gamemode = true;
 
           toggle_hud = "Shift_L+F12";
-          no_display = true; # Hidden by default
+          no_display = true; # MangoHud loads in every Vulkan app: hidden until toggled.
           round_corners = 8;
           background_color = background;
           text_color = foreground;

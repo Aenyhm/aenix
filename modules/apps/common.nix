@@ -1,6 +1,6 @@
 { defaultBrowser, ... }:
 {
-  # ~/.config/mimeapps.list overrides these, and stays writable for apps that register links
+  # ~/.config/mimeapps.list overrides these, and stays writable for apps that register links.
   flake.modules.nixos.base.xdg.mime.defaultApplications = {
     "text/plain" = "dev.zed.Zed.desktop";
     "text/markdown" = "dev.zed.Zed.desktop";

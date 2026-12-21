@@ -16,7 +16,7 @@
           NoDefaultBookmarks = true;
           DisplayBookmarksToolbar = "never";
 
-          # Passwords and forms stay in Bitwarden
+          # Passwords and forms live in Bitwarden.
           PasswordManagerEnabled = false;
           OfferToSaveLogins = false;
           AutofillAddressEnabled = false;
@@ -73,7 +73,7 @@
               };
         };
 
-        # force: the engines file is binary, so each switch rewrites it whole
+        # The engines file is binary: each switch rewrites it whole.
         profiles.default.search = {
           default = "ddg";
           privateDefault = "ddg";
@@ -81,13 +81,13 @@
         };
 
         profiles.default.settings = {
-          "intl.locale.requested" = "fr,en-US"; # the language pack alone leaves the interface in English
-          "browser.startup.page" = 3; # restore the previous session
+          "intl.locale.requested" = "fr,en-US"; # The language pack alone leaves the interface in English.
+          "browser.startup.page" = 3; # Restores the previous session.
           "browser.aboutConfig.showWarning" = false;
-          "browser.theme.toolbar-theme" = 0; # dark
+          "browser.theme.toolbar-theme" = 0; # Dark
           "sidebar.visibility" = "hide-launcher";
           "browser.translations.neverTranslateLanguages" = "en";
-          "layout.spellcheckDefault" = 0;
+          "layout.spellcheckDefault" = 0; # No spellcheck
           "accessibility.force_disabled" = 1;
           "browser.newtabpage.activity-stream.hideLogo" = true;
           "browser.newtabpage.activity-stream.showWeather" = false;
@@ -96,9 +96,9 @@
           "browser.download.always_ask_before_handling_new_types" = true;
 
           "privacy.globalprivacycontrol.enabled" = true;
-          "privacy.userContext.enabled" = false;
-          "network.http.speculative-parallel-limit" = 0;
-          "media.eme.enabled" = true; # DRM, for streaming sites
+          "privacy.userContext.enabled" = false; # Container tabs
+          "network.http.speculative-parallel-limit" = 0; # No connection to a hovered link
+          "media.eme.enabled" = true; # DRM, for streaming sites, off by default on Linux
 
           "devtools.theme" = "dark";
           "devtools.cache.disabled" = true;

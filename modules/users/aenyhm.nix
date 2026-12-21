@@ -35,7 +35,7 @@ in
     home.packages = with pkgs; [
       mumble
       soundconverter
-      wineWow64Packages.stable # runs the Windows builds of the games
+      wineWow64Packages.stable
     ];
 
     programs.zed-editor.extensions = [

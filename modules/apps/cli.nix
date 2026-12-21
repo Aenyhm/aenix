@@ -3,7 +3,7 @@
   flake.modules.homeManager.apps.imports = [ config.flake.modules.homeManager.cli ];
 
   flake.modules.homeManager.cli = { pkgs, ... }: {
-    # `, <command>` runs a command without installing it, `command not found` names its package
+    # `, <command>` runs a command without installing it, `command not found` names its package.
     imports = [ inputs.nix-index-database.homeModules.nix-index ];
     programs.nix-index-database.comma.enable = true;
 
@@ -17,10 +17,10 @@
       unzip
 
       nixfmt
-      nixfmt-tree # provides treefmt
+      nixfmt-tree # Provides treefmt.
       nixd # LSP for Zed
 
-      devenv # per-project toolchains at fixed versions, loaded by direnv on cd
+      devenv # Per-project toolchains at fixed versions, loaded by direnv on cd
       uv
     ];
 

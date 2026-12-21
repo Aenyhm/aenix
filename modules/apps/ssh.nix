@@ -1,7 +1,7 @@
 { config, ... }:
 {
   # github.com takes each session's default key. The github-aenyhm alias, which builds use to fetch
-  # aenix-private, takes the personal key
+  # aenix-private, takes the personal key.
   flake.modules.homeManager.apps.imports = [ config.flake.modules.homeManager.ssh ];
 
   flake.modules.homeManager.ssh = { lib, ... }: {

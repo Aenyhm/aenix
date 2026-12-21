@@ -27,7 +27,7 @@ in
         scheds.scx_lavd.auto_mode = [ "--autopower" ];
       };
     };
-    # Never change it: docs/how-to.md, Upgrade NixOS
+    # The release that created this host's data: never change it.
     system.stateVersion = "26.05";
   };
 

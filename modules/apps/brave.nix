@@ -15,12 +15,12 @@
         BraveNewsDisabled = true;
         BraveTalkDisabled = true;
         BravePlaylistEnabled = false;
-        # Passwords and forms stay in Bitwarden
+        # Passwords and forms live in Bitwarden.
         PasswordManagerEnabled = false;
         AutofillAddressEnabled = false;
         AutofillCreditCardEnabled = false;
         DefaultBrowserSettingEnabled = false;
-        # Locked: the settings can no longer change it
+        # The search engine is locked: Brave's settings cannot change it.
         DefaultSearchProviderEnabled = true;
         DefaultSearchProviderName = "DuckDuckGo";
         DefaultSearchProviderKeyword = "duckduckgo.com";
@@ -35,7 +35,7 @@
       enable = true;
       extensions = [
         { id = "nngceckbapebfimnlniiiahkandclblb"; } # Bitwarden
-        { id = "khncfooichmfjbepaaaebmommgaepoid"; } # Unhook, no YouTube recommendations
+        { id = "khncfooichmfjbepaaaebmommgaepoid"; } # Unhook: no YouTube recommendations
         { id = "ndpmhjnlfkgfalaieeneneenijondgag"; } # YouTube Anti Translate
       ];
     };
