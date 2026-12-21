@@ -1,7 +1,5 @@
 # Installing a machine
 
-The PCs run NixOS. The Mac keeps macOS, and nix-darwin applies the config it shares with them.
-
 ## SSH keys
 
 Every build fetches `aenix-private` over SSH through the `github-aenyhm` alias, with the personal key. Restore the keys first, with `chmod 600` on the private ones. Add a new key (`ssh-keygen -t ed25519 -f <file>`) to its GitHub account first.
@@ -21,43 +19,50 @@ ssh -T git@github-aenyhm
 
 ## NixOS
 
-### Partitions and swap
+The config describes each disk with disko and keeps the secrets encrypted with sops-nix, so the install places nothing by hand.
 
-TODO at the next install: describe the disks with disko (partitions, LUKS, swap, subvolumes) and install from it, which replaces this section and the hardware config copy of step 4. Keep the secrets encrypted in the repository with sops-nix: those of step 6 and the users' password hashes of step 8, so the install places nothing by hand. Never on an installed machine: its partitions do not carry the labels disko expects, and it would no longer boot.
+### Before a host's first install with disko
 
-Swap size and encryption can only be set at install. Use Btrfs with the `home` and `nix` subvolumes. On a work machine, tick disk encryption: the company policy requires it, and it covers the swap.
+The current hosts were partitioned by hand: their partitions lack the labels disko expects, and a disko description would leave an installed host unbootable. Each host gets its own at its next install:
+
+1. **Add the `disko` and `sops-nix` inputs** to `flake.nix`, each with `inputs.nixpkgs.follows = "nixpkgs"`.
+2. **Describe the disk** in `modules/hosts/<host>/disk.nix`, a `<host>-disk` module that imports `inputs.disko.nixosModules.disko`, imported by the host. Refer to the disk by its `/dev/disk/by-id/` path, which stays the same across boots. The layout, after disko's `example/luks-btrfs-subvolumes.nix`:
+   - a 1 GB EFI partition, mounted at `/boot`;
+   - the rest in one partition, encrypted with LUKS on a work machine, as the company policy requires;
+   - on it, Btrfs with the subvolumes `/root`, `/home`, `/nix`, and `/swap`, which holds a swapfile of the size below.
+3. **Remove `fileSystems`, `swapDevices` and `boot.initrd.luks`** from the host's `hardware.nix`: disko sets them.
+4. **Move the secrets to sops-nix**: an age key, kept with the SSH keys; its public key in `.sops.yaml`; the NAS account and each user's password hash (`mkpasswd`) in an encrypted file of the repository, read through `sops.secrets` with `users.mutableUsers = false`. The work module's secrets go in `aenix-private`'s own encrypted file.
 
 | RAM | Swap |
 |---|---|
 | 16 GB or less | the same size as the RAM |
 | More than 16 GB | 8 GB |
 
-Hibernation is disabled (the NVIDIA driver resumes badly), so the swap only absorbs peaks and need not match the RAM.
+Hibernation is off (`modules/system/boot.nix`), so the swap only absorbs peaks.
 
 ### Steps
 
-1. **Install NixOS from the ISO**, with the partitions above. Any ISO release works: the first switch moves to the nixpkgs of `flake.nix`.
-2. **Restore the SSH keys and the alias**, see [SSH keys](#ssh-keys).
-3. **Clone the repository** into `~/aenix`, where `update` and `nh` look for it. The fresh system has no git: work in `nix-shell -p git` until the switch of step 7, which needs it too.
+1. **Boot the NixOS ISO** and connect to the network. Any ISO release works: the install takes the nixpkgs of `flake.nix`.
+2. **Restore the SSH keys and the alias** ([SSH keys](#ssh-keys)), and the age key to `~/age-key.txt`.
+3. **Clone the repository.** The live system has no git, and flakes are off:
    ```
-   git clone git@github-aenyhm:Aenyhm/aenix ~/aenix
-   ```
-4. **Generate the hardware config.** Copy the output of `nixos-generate-config --show-hardware-config` into the `flake.modules.nixos.<host>-hardware` module of `modules/hosts/<host>/hardware.nix`, keeping its nixos-hardware imports. With encryption, also copy the `boot.initrd.luks.devices` line of `/etc/nixos/configuration.nix`, which unlocks the swap: without it, every boot waits 90 s for the swap.
-5. **Check `system.stateVersion`** in `modules/hosts/<host>/default.nix`: the nixpkgs release of `flake.nix` at install, never changed afterwards (see [Upgrade NixOS](how-to.md#upgrade-nixos)).
-6. **Place the secrets**, kept out of the repository. On a work machine, those of the work module (README of `Aenyhm/aenix-private`). On every host, the NAS account of the music share:
-   ```
-   sudo install -m 600 /dev/stdin /etc/nas-credentials   # type the two lines below, then Ctrl+D
-   username=<NAS user>
-   password=<NAS password>
-   ```
-7. **Build and switch.** A flake only sees files tracked by git, so add new files first. `NIX_CONFIG` enables flakes, off on a fresh system. On an older ISO, `--sudo` is `--use-remote-sudo`:
-   ```
+   nix-shell -p git
    export NIX_CONFIG="experimental-features = nix-command flakes"
-   git add -A
-   nixos-rebuild switch --flake .#<hostname> --sudo
+   git clone git@github-aenyhm:Aenyhm/aenix ~/aenix && cd ~/aenix
    ```
-   `<hostname>` is the host's `networking.hostName`. Only this first switch needs it, since the installer named the machine `nixos`. After it, `nh os switch` uses the hostname.
-8. **Set each user's password**: `sudo passwd <user>`.
+4. **For a new host**, copy the folder of the closest host, then rename its modules, its `networking.hostName` and its `nixosConfigurations` entry. Put the output of `nixos-generate-config --no-filesystems --show-hardware-config` in its `hardware.nix`, keeping the nixos-hardware imports. `git add` the new files: a flake only sees the files git tracks.
+5. **Check `system.stateVersion`** in `modules/hosts/<host>/default.nix`: the nixpkgs release of `flake.nix` at install, never changed afterwards ([Upgrade NixOS](how-to.md#upgrade-nixos)).
+6. **Erase, partition and mount the disk** at `/mnt`. The script builds as the user, whose SSH key fetches `aenix-private`, and runs as root. With LUKS, it asks for the passphrase:
+   ```
+   nix build .#nixosConfigurations.<hostname>.config.system.build.diskoScript -o disko
+   sudo ./disko
+   ```
+7. **Place the age key**, which decrypts the secrets from the first boot: `sudo install -D -m 600 ~/age-key.txt /mnt/var/lib/sops-nix/key.txt`.
+8. **Install, then reboot**:
+   ```
+   nix build .#nixosConfigurations.<hostname>.config.system.build.toplevel
+   sudo nixos-install --system ./result --no-root-passwd
+   ```
 
 ### After the first login
 
@@ -65,7 +70,8 @@ Each user does these in their own session: the settings live in the home directo
 
 | Task | How |
 |---|---|
-| GitHub access for git | `gh auth login` |
+| The config, for `update` and Zed | `git clone git@github-aenyhm:Aenyhm/aenix ~/aenix`: the clone of the install stayed on the ISO |
+| The `gh` CLI, and git over HTTPS | `gh auth login` |
 | Syncthing | pair the devices from `127.0.0.1:8384`, or the port the host sets for a second session. Each user runs their own Syncthing: share only the folders they need |
 | Login screen | apply the session's display settings, see [Change a KDE setting](how-to.md#change-a-kde-setting) |
 
@@ -73,8 +79,8 @@ The work session also needs:
 
 | Task | How |
 |---|---|
-| Work files | the `work` Syncthing folder at `~/sync/work`, see [Sync the work files](how-to.md#sync-the-work-files). The first switch renamed an existing `~/.claude` to `~/.claude.backup`: move its config to `~/sync/work/claude-config` |
-| `.env` files of the repositories | after each clone, link the file kept in `~/sync/work/env/`: `ln -s ~/sync/work/env/<file> ~/github/<repo>/<name>` |
+| Work files | before accepting the `work` folder, create `~/sync/work/.stignore` with the single line `#include .stglobalignore`, then accept it at `~/sync/work` ([Sync the work files](how-to.md#sync-the-work-files)). If `~/.claude` existed before the first switch, it is now `~/.claude.backup`: move its config to `~/sync/work/claude-config` |
+| `.env` files of the repositories | copy each from another machine into `~/sync/work/env/`, which keeps it on this machine only, then link it after each clone: `ln -s ~/sync/work/env/<file> ~/github/<repo>/<name>` |
 | Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash`, which installs to `~/.local/bin` and keeps it up to date |
 | Tools a repository installs outside Nix | the script its README gives |
 
