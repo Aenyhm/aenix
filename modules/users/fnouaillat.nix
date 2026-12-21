@@ -19,7 +19,7 @@ in
       ];
       launchers = [
         "com.mitchellh.ghostty"
-        "obsidian"
+        "md.obsidian.Obsidian"
         "dev.zed.Zed"
         defaultBrowser
         "slack"

@@ -20,7 +20,7 @@ in
       launchers = [
         "com.mitchellh.ghostty"
         "dev.zed.Zed"
-        "obsidian"
+        "md.obsidian.Obsidian"
         defaultBrowser
         "spotify"
         "signal"
