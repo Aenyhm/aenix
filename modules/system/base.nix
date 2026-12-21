@@ -55,6 +55,9 @@
         };
         services.printing.enable = true;
 
+        # Text to speech for screen readers and web pages
+        services.speechd.enable = false;
+
         security.rtkit.enable = true;
         services.pipewire = {
           enable = true;

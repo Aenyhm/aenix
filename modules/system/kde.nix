@@ -26,6 +26,8 @@ in
 
     # Plasma turns it on since 26.11: KMail, Kontact, and Merkuro's contacts widget in the tray
     programs.kde-pim.enable = false;
+    # Plasma turns on the Orca screen reader, which no user here needs
+    services.orca.enable = false;
 
     environment.systemPackages = with pkgs.kdePackages; [
       arianna
