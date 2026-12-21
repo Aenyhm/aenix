@@ -8,7 +8,7 @@ let
   inherit (config.flake.modules) nixos;
 in
 {
-  flake.modules.nixos.host-home = { config, lib, ... }: {
+  flake.modules.nixos.host-home = { ... }: {
     imports = with nixos; [
       home-hardware
       boot
@@ -34,8 +34,6 @@ in
       open = true; # The open kernel module, for Turing (RTX 20) and newer GPUs
       # Saves the video memory across suspend: without it, the session can come back corrupted.
       powerManagement.enable = true;
-      # Latest driver, not production: fixes for recent games
-      package = config.boot.kernelPackages.nvidiaPackages.latest;
     };
     # Motherboard fan and pump sensors (NCT6798), not loaded automatically
     boot.kernelModules = [ "nct6775" ];
