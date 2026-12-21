@@ -7,7 +7,7 @@ in
 {
   flake.modules.darwin.host-mac.nix.settings = { inherit experimental-features; };
 
-  flake.modules.nixos.nix = {
+  flake.modules.nixos.nix = { config, ... }: {
     nix.settings = { inherit experimental-features; };
     # Hard-links the identical files of each path added to the store.
     nix.settings.auto-optimise-store = true;
@@ -18,7 +18,8 @@ in
       clean = {
         enable = true;
         dates = "weekly";
-        extraArgs = "--keep-since 15d --keep 10 --no-direnv"; # keeps the project environments
+        # Every generation the boot menu lists is kept. --no-direnv keeps the project environments.
+        extraArgs = "--keep-since 15d --keep ${toString config.boot.loader.grub.configurationLimit} --no-direnv";
       };
     };
   };
