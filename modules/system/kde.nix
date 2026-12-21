@@ -33,7 +33,6 @@ in
       kamoso
       kcalc
       kcolorchooser
-      kompare # diff viewer
       partitionmanager
       sddm-kcm # the login screen page of the settings, see docs/how-to.md
       skanlite

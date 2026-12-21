@@ -11,6 +11,10 @@ let
       cask = "libreoffice";
     }
     {
+      nix = "meld";
+      cask = "meld";
+    }
+    {
       nix = "obsidian";
       cask = "obsidian";
     }
