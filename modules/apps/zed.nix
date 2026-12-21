@@ -1,7 +1,7 @@
 {
   config,
-  paletteDark,
-  paletteLight,
+  monoFont,
+  palette,
   ...
 }:
 let
@@ -9,25 +9,25 @@ let
     name: appearance: p: with p; {
       inherit name appearance;
       style = {
-        "editor.background" = bg;
-        "editor.foreground" = fg;
+        "editor.background" = background;
+        "editor.foreground" = foreground;
         "editor.line_number" = gutter;
         "editor.active_line_number" = yellow;
-        "editor.active_line.background" = line;
+        "editor.active_line.background" = lineBackground;
         "editor.document_highlight.read_background" = selection;
 
         warning = orange;
         "warning.border" = orange;
-        "warning.background" = line;
+        "warning.background" = lineBackground;
         error = red;
         "error.border" = red;
-        "error.background" = line;
+        "error.background" = lineBackground;
         "scrollbar_thumb.background" = "${selection}aa";
-        "ghost_element.selected" = highlight;
+        "ghost_element.selected" = selectionAccent;
         "ghost_element.hover" = selection;
 
-        "terminal.background" = bg;
-        "terminal.foreground" = fg;
+        "terminal.background" = background;
+        "terminal.foreground" = foreground;
         "terminal.ansi.red" = red;
         "terminal.ansi.green" = green;
         "terminal.ansi.yellow" = yellow;
@@ -80,8 +80,7 @@ in
           name = "AeTheme";
           author = "Aenyhm";
           themes = [
-            (theme "AeTheme Dark" "dark" paletteDark)
-            (theme "AeTheme Light" "light" paletteLight)
+            (theme "AeTheme Dark" "dark" palette)
           ];
         };
         extensions = [
@@ -96,6 +95,7 @@ in
         ];
         # Zed also edits settings.json: each rebuild merges these keys into it
         userSettings = lib.recursiveUpdate (builtins.fromJSON (builtins.readFile ./zed/settings.json)) {
+          buffer_font_family = monoFont;
           lsp.nixd.settings.options = {
             system.expr = "${host}.options";
             home-manager.expr = "${host}.options.home-manager.users.type.getSubOptions []";

@@ -1,4 +1,4 @@
-{ noHashPaletteDark, ... }:
+{ paletteBareHex, ... }:
 {
   flake.modules.nixos.gaming = { pkgs, ... }: {
     # Steam also enables 32-bit graphics and audio
@@ -26,7 +26,7 @@
       home.sessionVariables.SDL_VIDEO_DRIVER = "wayland";
 
       # cf. https://raw.githubusercontent.com/flightlessmango/MangoHud/master/data/MangoHud.conf
-      programs.mangohud = with noHashPaletteDark; {
+      programs.mangohud = with paletteBareHex; {
         enable = true;
         enableSessionWide = true; # MANGOHUD=1 for every game
         settings = {
@@ -43,8 +43,8 @@
           toggle_hud = "Shift_L+F12";
           no_display = true; # Hidden by default
           round_corners = 8;
-          background_color = bg;
-          text_color = fg;
+          background_color = background;
+          text_color = foreground;
           gpu_color = blue;
           cpu_color = green;
           engine_color = yellow; # FPS & Gamemode

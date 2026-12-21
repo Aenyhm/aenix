@@ -1,16 +1,14 @@
 {
   config,
   monoFont,
-  paletteDark,
-  paletteLight,
+  palette,
   ...
 }:
 let
   # ANSI black is the theme's dark end and white its light end, whatever the background
   theme =
     p: black: white: with p; {
-      background = bg;
-      foreground = fg;
+      inherit background foreground;
       cursor-color = yellow;
       selection-background = selection;
       # ANSI 0-7, then their bright versions 8-15
@@ -42,15 +40,14 @@ in
       enable = true;
 
       themes = {
-        aetheme-dark = theme paletteDark paletteDark.selection paletteDark.fg;
-        aetheme-light = theme paletteLight paletteLight.fg paletteLight.selection;
+        aetheme = theme palette palette.selection palette.foreground;
       };
 
       settings = {
         window-width = 110;
         window-height = 55;
         font-size = 12;
-        theme = "light:aetheme-light,dark:aetheme-dark";
+        theme = "aetheme";
         font-family = monoFont;
         keybind = [
           "ctrl+t=new_tab"

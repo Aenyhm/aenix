@@ -1,9 +1,5 @@
 {
-  "theme": {
-    "mode": "system",
-    "light": "AeTheme Light",
-    "dark": "AeTheme Dark"
-  },
+  "theme": "AeTheme Dark",
   "base_keymap": "SublimeText",
   "disable_ai": true,
   "auto_update": false,
@@ -15,7 +11,6 @@
   "session": {
     "trust_all_worktrees": true
   },
-  "buffer_font_family": "JetBrainsMono Nerd Font Mono",
   "buffer_font_fallbacks": [
     ".ZedMono"
   ],
