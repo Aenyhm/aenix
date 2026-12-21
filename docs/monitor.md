@@ -11,7 +11,7 @@ Two rules drive the choices: nothing changes the picture by itself, and the back
 | Preset | Native | its brightness can be set, and KDE corrects its colours. sRGB is fixed at 80 nits, too dark in a lit room |
 | Palette > Brightness | the lowest level that stays comfortable, against 200 by default | less light, less heat |
 | Input | Auto Detection | the monitor switches by itself between the home PC on DisplayPort and the work laptop on USB-C |
-| Settings > DisplayPort Stream | DP1.4 | DP1.4+USB3.2 gives half of the USB-C cable's lanes to fast USB, and halves the laptop's picture bandwidth. With DP1.4, the monitor's USB ports run at USB 2.0, enough for a keyboard, a mouse or a webcam |
+| Settings > DisplayPort Stream | DP1.4 | DP1.4+USB3.2 allows the monitor ports to run at USB 3 instead of USB 2.0, but the refresh rate cannot exceed 60Hz then |
 | Settings > FreeSync Premium Pro | on | the adaptive sync KDE uses |
 | Settings > HDR Preview | off | it shows SDR content through an HDR curve, with a brighter backlight and colours the content does not have |
 | Settings > Dynamic Dimming | off | it dims and brightens the backlight as the content changes |
