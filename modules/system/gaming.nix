@@ -22,9 +22,6 @@
         pkgs.neverball
       ];
 
-      # SDL games run on Wayland rather than Xwayland
-      home.sessionVariables.SDL_VIDEO_DRIVER = "wayland";
-
       # cf. https://raw.githubusercontent.com/flightlessmango/MangoHud/master/data/MangoHud.conf
       programs.mangohud = with paletteBareHex; {
         enable = true;
