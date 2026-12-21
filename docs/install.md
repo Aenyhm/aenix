@@ -80,8 +80,6 @@ The work session also needs:
 
 ## The Mac
 
-nix-darwin installs the apps through Homebrew: shared ones in `/Applications`, the main account's own in `~/Applications`. home-manager configures the main account only.
-
 1. **Install Nix.** First give Terminal Full Disk Access (System Settings > Privacy & Security), or the installer fails with `chown: /nix/.Trashes: Operation not permitted`. Then run, and open a new terminal:
    ```
    curl -L https://nixos.org/nix/install | sh
@@ -92,7 +90,7 @@ nix-darwin installs the apps through Homebrew: shared ones in `/Applications`, t
    ```
 3. **Restore the SSH key and the alias**, see [SSH keys](#ssh-keys). Put a passphrase-protected key in the keychain, since Nix runs git without a terminal: `ssh-add --apple-use-keychain ~/.ssh/id_ed25519`.
 4. **Clone the repository**: `git clone git@github-aenyhm:Aenyhm/aenix ~/aenix`.
-5. **Remove the listed apps installed by hand** (the casks of `modules/apps/desktop.nix` and `modules/hosts/mac/default.nix`): drag them from `/Applications` to the Bin. Homebrew does not overwrite an app it did not install, and the activation stops. Their settings in `~/Library` stay.
+5. **Remove the listed apps installed by hand** (the casks of `modules/apps/desktop.nix`): drag them from `/Applications` to the Bin. Homebrew does not overwrite an app it did not install, and the activation stops. Their settings in `~/Library` stay.
 6. **Build as the user, then activate as root.** If the activation stops on an `/etc` file written by the Nix installer, add the `.before-nix-darwin` suffix it names and run it again:
    ```
    export NIX_CONFIG="experimental-features = nix-command flakes"

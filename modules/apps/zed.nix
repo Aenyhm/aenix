@@ -68,13 +68,15 @@ in
     let
       # nixd completes and documents the options of this host's config, aenix's own included.
       host =
-        ''(builtins.getFlake "${config.home.homeDirectory}/aenix").''
+        ''(builtins.getFlake "${config.home.sessionVariables.NH_FLAKE}").''
         + (if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "nixos")
         + ''Configurations."${osConfig.networking.hostName}"'';
     in
     {
       programs.zed-editor = {
         enable = true;
+        # On macOS the app comes from Homebrew: Nix only writes its config.
+        package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin null;
         themes.aetheme = {
           "$schema" = "https://zed.dev/schema/themes/v0.1.0.json";
           name = "AeTheme";

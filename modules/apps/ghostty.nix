@@ -7,9 +7,11 @@
 {
   flake.modules.homeManager.apps.imports = [ config.flake.modules.homeManager.ghostty ];
 
-  flake.modules.homeManager.ghostty = { pkgs, ... }: {
+  flake.modules.homeManager.ghostty = { lib, pkgs, ... }: {
     programs.ghostty = {
       enable = true;
+      # On macOS the app comes from Homebrew: Nix only writes its config.
+      package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin null;
 
       # ANSI black is the theme's dark end and white its light end; the bright ones keep the colours.
       themes.aetheme = with palette; {
@@ -45,6 +47,7 @@
         window-width = 110;
         window-height = 55;
         keybind = [ "ctrl+t=new_tab" ];
+        auto-update = "off"; # macOS only: Homebrew upgrades it at each switch.
       };
     };
   };

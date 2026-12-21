@@ -1,8 +1,19 @@
-{ config, ... }:
+{ config, inputs, ... }:
 let
   hm = config.flake.modules.homeManager;
+  settings = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    # A file in the way of a managed one is renamed instead of failing the switch.
+    backupFileExtension = "backup";
+  };
 in
 {
+  flake.modules.darwin.host-mac = {
+    imports = [ inputs.home-manager.darwinModules.home-manager ];
+    home-manager = settings;
+  };
+
   flake.modules.nixos.home-manager =
     {
       config,
@@ -12,10 +23,7 @@ in
     }:
     {
       imports = [ inputs.home-manager.nixosModules.home-manager ];
-      home-manager = {
-        useGlobalPkgs = true;
-        useUserPackages = true;
-        backupFileExtension = "backup";
+      home-manager = settings // {
         extraSpecialArgs = { inherit inputs; };
         users = lib.mapAttrs (_: user: {
           imports = [ hm.base ] ++ user.homeModules;
