@@ -6,7 +6,7 @@ nh and `nixos-rebuild --sudo` build as your user, whose SSH key fetches the priv
 
 | Task | Command |
 |---|---|
-| Apply a config change | `nh os switch`, which lists the package changes first. On the Mac, `nh darwin switch`, which also upgrades the Homebrew apps and uninstalls those not in `homebrew.casks`: add apps there, not with `brew install` |
+| Apply a config change | `nh os switch`, which lists the package changes first. On the Mac, `nh darwin switch`, which also upgrades the Homebrew apps and uninstalls those not in `homebrew.casks`: add an app to `modules/apps/desktop.nix`, or to the Mac-only list of `modules/hosts/mac/default.nix`, never with `brew install` |
 | Update everything | `update`: flake inputs, system, then firmware and BIOS. Commit the new `flake.lock` |
 | Try a change until the next boot | `nh os test` |
 | Undo a broken update | boot the previous generation from GRUB, or `nixos-rebuild switch --rollback --sudo`, then `git checkout flake.lock` |

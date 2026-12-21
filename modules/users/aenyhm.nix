@@ -33,10 +33,7 @@ in
 
   flake.modules.homeManager.aenyhm = { pkgs, ... }: {
     home.packages = with pkgs; [
-      audacity
-      element-desktop
       mumble
-      signal-desktop
       soundconverter
       wineWow64Packages.stable # runs the Windows builds of the games
     ];

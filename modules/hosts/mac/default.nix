@@ -50,14 +50,11 @@ in
           cleanup = "uninstall";
         };
         casks =
-          # For both accounts, in /Applications
+          # For both accounts, in /Applications. The other desktop apps are in modules/apps/desktop.nix
           [
             "brave-browser"
             "firefox"
             "ghostty"
-            "gimp"
-            "libreoffice"
-            "vlc"
             "zed"
           ]
           # For the main account only, in ~/Applications
@@ -68,12 +65,7 @@ in
                 args.appdir = "~/Applications";
               })
               [
-                "audacity"
-                "element"
-                "obsidian"
                 "pearcleaner"
-                "signal"
-                "spotify"
                 "steam"
                 # Its own Syncthing, with the menu bar icon (the tray is Linux only)
                 "syncthing-app"

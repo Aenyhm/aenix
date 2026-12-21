@@ -15,12 +15,7 @@
 
   flake.modules.homeManager.apps = { pkgs, ... }: {
     home.packages = with pkgs; [
-      gimp
-      libreoffice-qt
-      obsidian
       rhythmbox
-      spotify
-      vlc
       wl-clipboard
     ];
   };
