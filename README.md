@@ -15,6 +15,7 @@ import-tree loads every file under `modules/`. A file holds both the NixOS and h
 |---|---|
 | `modules/hosts/<host>/` | a machine: `default.nix` imports its features and users, `hardware.nix` comes from `nixos-generate-config`. `mac` holds the whole Mac |
 | `modules/users/<user>.nix` | a user and the profiles they get |
+| `modules/system/`, `modules/services/` | the NixOS features a host imports: system settings in the first, services in the second |
 | `modules/apps/` | the `apps` profile of every NixOS user. The apps the Mac shares have their own module, which `apps` imports. `desktop.nix` lists once the desktop apps of both systems, with their Homebrew cask |
 | `modules/theme.nix` | the palette, in the formats the apps read, and the monospace font |
 | `modules/flake-parts.nix` | the other values shared by every module: default browser, private values |
