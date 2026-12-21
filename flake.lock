@@ -215,11 +215,11 @@
     "private": {
       "flake": false,
       "locked": {
-        "lastModified": 1794576761,
-        "narHash": "sha256-+/7ylATRt//KoNUIc7kbiyvaBnyqdDI05mdjc5mQRCo=",
+        "lastModified": 1797850558,
+        "narHash": "sha256-kYUNYLfSKmI3lFCJos11oPZNA5n4BfjCW/Qi5eCzpU8=",
         "ref": "refs/heads/main",
-        "rev": "894305735221e4c0eab13da691ba29274266a164",
-        "revCount": 4,
+        "rev": "f8a51478ad8783cc878ed7b9ddaa633185618f3e",
+        "revCount": 5,
         "type": "git",
         "url": "ssh://git@github-aenyhm/Aenyhm/aenix-private"
       },
