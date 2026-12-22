@@ -7,8 +7,8 @@
     "text/html" = "${defaultBrowser}.desktop";
     "x-scheme-handler/http" = "${defaultBrowser}.desktop";
     "x-scheme-handler/https" = "${defaultBrowser}.desktop";
-    "audio/mpeg" = "org.gnome.Rhythmbox3.desktop";
-    "audio/flac" = "org.gnome.Rhythmbox3.desktop";
+    "audio/mpeg" = "vlc.desktop";
+    "audio/flac" = "vlc.desktop";
     "video/mp4" = "vlc.desktop";
     "video/x-matroska" = "vlc.desktop";
   };

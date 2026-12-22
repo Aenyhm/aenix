@@ -17,7 +17,7 @@
       unzip
 
       nixfmt
-      nixfmt-tree # Provides treefmt.
+      nixfmt-tree # Provides treefmt
       nixd # LSP for Zed
 
       devenv # Per-project toolchains at fixed versions, loaded by direnv on cd

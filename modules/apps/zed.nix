@@ -88,6 +88,7 @@ in
         extensions = [
           "git-firefly"
           "html"
+          "ini"
           "make"
           "nix"
           "sql"

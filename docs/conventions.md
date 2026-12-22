@@ -1,12 +1,10 @@
 # Choices and conventions
 
-The choices behind this config that the code does not show.
-
 ## Choosing an app
 
 An app has to meet each of these, in this order:
 
-1. **Light and fast**: little CPU and RAM at rest, a quick start. Native code over a web runtime. foot is the yardstick for a terminal, but tabs are required.
+1. **Light and fast**: little CPU and RAM at rest, a quick start. Native code over a web runtime.
 2. **Private**: no ads, and no telemetry, or telemetry that the config turns off.
 3. **Not tied to a desktop**: the desktop could change, so a KDE app only when nothing else fits.
 4. **On Linux and macOS** when the Mac needs it, so one entry in `modules/apps/desktop.nix` covers both.

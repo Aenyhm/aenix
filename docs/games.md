@@ -1,6 +1,6 @@
 # Games
 
-The config sets what applies to every game, through MangoHud (`modules/system/gaming.nix`): vsync forced on, and a frame rate cap 3 under the refresh rate, so that VRR shows each frame as it comes. Each game still has its own options, which no config reaches. The values below follow Blur Busters' G-SYNC 101, which measured the input lag of each combination.
+The config sets what applies to every game, through MangoHud: vsync forced on, and a frame rate cap 3 under the refresh rate, so that VRR shows each frame as it comes. Each game still has its own options, which no config reaches. The values below follow Blur Busters' G-SYNC 101, which measured the input lag of each combination.
 
 | Game option | Value | Why |
 |---|---|---|
